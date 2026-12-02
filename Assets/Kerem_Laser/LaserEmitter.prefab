@@ -222,10 +222,10 @@ MonoBehaviour:
   maxReflections: 10
   hitLayers:
     serializedVersion: 2
-    m_Bits: 192
+    m_Bits: 0
   mirrorLayer:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 0
   initialColor: 1
 --- !u!1 &7019520610350247044
 GameObject:
