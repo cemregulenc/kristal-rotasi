@@ -1,65 +1,60 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class LevelSelectUI : MonoBehaviour
 {
-    [Header("Butonlar")]
-    [SerializeField] private Button level1Button;
-    [SerializeField] private Button level2Button;
-    [SerializeField] private Button level3Button;
-    [SerializeField] private Button backButton;
-
-    [Header("Ayarlar")]
-    [SerializeField] private bool useLevelLocking = false;
+    public Transform levelGrid;
+    public Button backButton;
 
     private void Start()
     {
-        if (level1Button != null)
-        {
-            level1Button.onClick.AddListener(() => SelectLevel(1));
-        }
-
-        if (level2Button != null)
-        {
-            level2Button.onClick.AddListener(() => SelectLevel(2));
-        }
-
-        if (level3Button != null)
-        {
-            level3Button.onClick.AddListener(() => SelectLevel(3));
-        }
-
         if (backButton != null)
         {
-            backButton.onClick.AddListener(GoBack);
+            backButton.onClick.RemoveAllListeners();
+            backButton.onClick.AddListener(BackToMainMenu);
         }
 
-        UpdateLockStates();
-    }
+        int unlockedLevel = GameManager.Instance != null
+            ? GameManager.Instance.GetUnlockedLevel()
+            : PlayerPrefs.GetInt("UnlockedLevel", 1);
 
-    private void UpdateLockStates()
-    {
-        if (!useLevelLocking || GameManager.Instance == null)
+        if (levelGrid == null)
         {
             return;
         }
 
-        int unlockedLevel = GameManager.Instance.GetUnlockedLevel();
-
-        if (level2Button != null)
+        for (int i = 0; i < levelGrid.childCount; i++)
         {
-            level2Button.interactable = unlockedLevel >= 2;
-        }
+            int levelNumber = i + 1;
+            Transform child = levelGrid.GetChild(i);
+            Button button = child.GetComponent<Button>();
 
-        if (level3Button != null)
-        {
-            level3Button.interactable = unlockedLevel >= 3;
+            if (button == null)
+            {
+                continue;
+            }
+
+            TMP_Text label = child.GetComponentInChildren<TMP_Text>();
+            if (label != null)
+            {
+                label.text = "BÖLÜM " + levelNumber;
+            }
+
+            bool isUnlocked = levelNumber <= unlockedLevel;
+            button.interactable = isUnlocked;
+
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(() => SelectLevel(levelNumber));
         }
     }
 
-    private void SelectLevel(int levelNumber)
+    public void SelectLevel(int levelNumber)
     {
+        PlayerPrefs.SetInt("SelectedLevel", levelNumber);
+        PlayerPrefs.Save();
+
         if (GameManager.Instance != null)
         {
             GameManager.Instance.LoadLevel(levelNumber);
@@ -70,7 +65,7 @@ public class LevelSelectUI : MonoBehaviour
         }
     }
 
-    private void GoBack()
+    public void BackToMainMenu()
     {
         if (GameManager.Instance != null)
         {
