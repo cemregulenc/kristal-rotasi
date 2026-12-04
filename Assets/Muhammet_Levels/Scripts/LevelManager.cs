@@ -100,6 +100,11 @@ public class LevelManager : MonoBehaviour
             PlayerPrefs.SetInt("UnlockedLevel", Mathf.Min(currentNumber + 1, allLevels.Count));
             PlayerPrefs.Save();
         }
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.CompleteLevel(3);
+        }
     }
 
     public void LoadNextLevel()
