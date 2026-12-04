@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8568066145228296063
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1739262215081555882}
+  - component: {fileID: 5479187729096248124}
+  m_Layer: 0
+  m_Name: LevelManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1739262215081555882
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8568066145228296063}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5479187729096248124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8568066145228296063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de2e6967340eec34d833b4c72dee2f82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelManager
+  allLevels:
+  - {fileID: 11400000, guid: 8083d4842974cf54e87a7734f2dd2fae, type: 2}
+  - {fileID: 11400000, guid: 8a49f841416d17944941eb8b6cb5c198, type: 2}
+  - {fileID: 11400000, guid: 14b99a77f337c3f4d8957d648f9e2b2c, type: 2}
+  - {fileID: 11400000, guid: 5b7755647eafd3e4289be548a2114a28, type: 2}
+  - {fileID: 11400000, guid: 89c61658ad4cbf7499ab130ece12e56a, type: 2}
+  - {fileID: 11400000, guid: 8e028551890162d4695d238f9dddcc5a, type: 2}
+  - {fileID: 11400000, guid: 7e81ad3dfd3325f47aa48850906c8ead, type: 2}
+  - {fileID: 11400000, guid: c571750c57270e44eaca2885cb8dd41e, type: 2}
+  - {fileID: 11400000, guid: 47a467c80896f8f4c8ac3f888bd6282d, type: 2}
+  - {fileID: 11400000, guid: f33a98de9ce413b4d86ab4348831915c, type: 2}
+  - {fileID: 11400000, guid: d2031ca3ee92cbe478f5391f9be9862b, type: 2}
+  - {fileID: 11400000, guid: 512fcacbce41ca24a917990cfc065a0b, type: 2}
+  - {fileID: 11400000, guid: fd2ff7a733f563840b614afff66cb96a, type: 2}
+  - {fileID: 11400000, guid: a48f1f36cf1ab3a419f8644032ca77d1, type: 2}
+  - {fileID: 11400000, guid: defa098b8f3e2e94faf6574c7423d591, type: 2}
+  emitterPrefab: {fileID: 998378211304500667, guid: 01799b962946c0746b8bdad737d0871c, type: 3}
+  mirrorPrefab: {fileID: 1515551890033668150, guid: d8f3bd537d60751489c71f0f04f03863, type: 3}
+  crystalPrefab: {fileID: 1128518580965459957, guid: 1e3340ae6cf5c2f4985323964e87e0f5, type: 3}
+  obstaclePrefab: {fileID: 671507365721028577, guid: 5eaaa116e3cab1d4da32c36fc3c245ba, type: 3}
